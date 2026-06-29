@@ -1,0 +1,16 @@
+{
+  "name": "renovate-config-doctor",
+  "version": "0.1.0",
+  "description": "Audit Renovate configuration for extends, schedules, labels, reviewers, package rules, automerge safety, PR limits, and dependency update hygiene.",
+  "type": "module",
+  "bin": { "renovate-config-doctor": "./bin/renovate-config-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/renovate-config-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/renovate-config-doctor.js examples/bad --fail-on-error >/tmp/renovate-config-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["renovate", "dependencies", "github", "automation", "devops", "repository", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}

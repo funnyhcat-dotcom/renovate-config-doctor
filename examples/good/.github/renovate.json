@@ -1,0 +1,27 @@
+{
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Shanghai",
+  "schedule": ["before 5am on monday"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "labels": ["dependencies"],
+  "reviewers": ["platform-team"],
+  "packageRules": [
+    {
+      "groupName": "node minor and patch dependencies",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": false
+    },
+    {
+      "groupName": "github actions",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "groupName": "docker patch updates",
+      "matchManagers": ["dockerfile"],
+      "matchUpdateTypes": ["patch"]
+    }
+  ]
+}

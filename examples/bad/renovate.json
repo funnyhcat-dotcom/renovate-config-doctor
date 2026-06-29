@@ -1,0 +1,6 @@
+{
+  "enabled": false,
+  "automerge": true,
+  "packageRules": [ { "automerge": true } ],
+  "custom": "TODO example.com"
+}
